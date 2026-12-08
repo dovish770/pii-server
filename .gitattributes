@@ -1,0 +1,5 @@
+# Prisma stores a checksum of every migration.sql. A file checked out with CRLF
+# on one machine and LF on another hashes differently, and Prisma then reports an
+# already-applied migration as "modified after it was applied". Keep them LF.
+*.sql text eol=lf
+*.prisma text eol=lf

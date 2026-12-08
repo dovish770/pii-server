@@ -1,0 +1,34 @@
+{
+  "moduleFileExtensions": ["js", "json", "ts"],
+  "rootDir": "..",
+  "testEnvironment": "node",
+  "testRegex": ".e2e-spec.ts$",
+  "transform": {
+    "^.+\\.ts$": [
+      "ts-jest",
+      {
+        "tsconfig": "<rootDir>/test/tsconfig.json"
+      }
+    ]
+  },
+  "transformIgnorePatterns": [
+    "/node_modules/(?!(camelcase-keys|snakecase-keys|map-obj|quick-lru)/)"
+  ],
+  "setupFiles": ["<rootDir>/test/helpers/e2e-env.ts"],
+  "modulePathIgnorePatterns": ["<rootDir>/dist"],
+  "testTimeout": 30000,
+  "moduleNameMapper": {
+    "^src/(.*)$": "<rootDir>/src/$1",
+    "^@constants/(.*)$": "<rootDir>/src/common/constants/$1",
+    "^@infrastructure/(.*)$": "<rootDir>/src/common/infrastructure/$1",
+    "^@utils/(.*)$": "<rootDir>/src/common/utils/$1",
+    "^@swagger/dto$": "<rootDir>/src/common/swagger/dto",
+    "^@swagger/(.*)$": "<rootDir>/src/common/swagger/$1",
+    "^@types&interfaces/(.*)$": "<rootDir>/src/common/types&interfaces/$1",
+    "^@models/(.*)$": "<rootDir>/src/models/$1",
+    "^@generatedZod$": "<rootDir>/src/generated/zod",
+    "^@generatedZod/(.*)$": "<rootDir>/src/generated/zod/$1",
+    "^@generatedClient$": "<rootDir>/src/generated/client",
+    "^@generatedClient/(.*)$": "<rootDir>/src/generated/client/$1"
+  }
+}

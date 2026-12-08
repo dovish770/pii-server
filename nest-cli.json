@@ -1,0 +1,14 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "tsConfigPath": "tsconfig.build.json",
+    "assets": [
+      {
+        "include": "generated/client/**/*",
+        "watchAssets": true
+      }
+    ]
+  }
+}
+

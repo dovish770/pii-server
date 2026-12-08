@@ -1,0 +1,43 @@
+/** @ApiOperation summary strings per resource and endpoint. */
+export const SWAGGER_OPERATIONS = {
+  CARS: {
+    GET_ALL: 'Get all cars',
+    GET_BY_ID: 'Get car by id',
+    GET_BY_VEHICLE_NUMBER: 'Get car by vehicle number',
+    CREATE: 'Create a new car',
+    UPDATE: 'Update car (partial)',
+    DELETE: 'Delete car by id',
+    UPSERT_BULK: 'Create or update cars in bulk (upsert by id)',
+    GET_BY_IDS: 'Get cars by comma-separated ids',
+  },
+  USERS: {
+    CREATE: 'Create a new user',
+    GET_ALL: 'List all users',
+    GET_BY_ID: 'Get user by id',
+    GET_NAME_BY_ID: 'Get user name by id',
+    GET_ID_BY_USERNAME: 'Get user id by username',
+    FIND_BY_PHONE: 'Get user by phone number',
+    UPDATE: 'Update user (partial)',
+    DELETE: 'Delete user by id',
+    UPSERT_BULK: 'Create or update users in bulk (upsert by id)',
+    GET_BY_IDS: 'Get users by comma-separated ids',
+    GET_IDS_BY_KEY: 'Get ids of users matching a phone number or a name',
+  },
+  CAR_REQUESTS: {
+    CREATE: 'Create a new car request',
+    GET_ALL: 'List all car requests',
+    GET_BY_IDS: 'Get car requests by comma-separated ids',
+    GET_BY_ID: 'Get car request by id',
+    UPDATE: 'Update car request (partial)',
+    DELETE: 'Delete car request by id',
+    UPSERT_BULK: 'Create or update car requests in bulk (upsert by id)',
+  },
+  ENTRY_REQUESTS: {
+    CREATE: 'Create a new entry confirmation request',
+    GET_ALL: 'List all entry confirmation requests',
+    GET_BY_IDS: 'Get entry confirmation requests by comma-separated ids',
+    GET_BY_ID: 'Get entry confirmation request by id',
+    UPDATE: 'Update entry confirmation request (partial)',
+    DELETE: 'Delete entry confirmation request by id',
+  },
+} as const;

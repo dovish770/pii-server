@@ -1,0 +1,84 @@
+default:
+  image: node:22-bookworm-slim
+
+stages:
+  - install
+  - prepare
+  - verify
+  - build
+
+variables:
+  NODE_ENV: development
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+install:
+  stage: install
+  script:
+    - npm ci --cache .npm --prefer-offline
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1 hour
+
+prepare:
+  stage: prepare
+  needs:
+    - job: install
+      artifacts: true
+  script:
+    - npx prisma generate
+  artifacts:
+    paths:
+      - node_modules/
+      - src/generated/
+    expire_in: 1 hour
+
+lint:
+  stage: verify
+  needs:
+    - job: prepare
+      artifacts: true
+  script:
+    - npm run lint
+
+typecheck:
+  stage: verify
+  needs:
+    - job: prepare
+      artifacts: true
+  script:
+    - npm run type-check
+
+test:
+  stage: verify
+  needs:
+    - job: prepare
+      artifacts: true
+  script:
+    - npm run test
+  artifacts:
+    when: always
+    reports:
+      junit: junit.xml
+    expire_in: 1 week
+
+build:
+  stage: build
+  needs:
+    - job: prepare
+      artifacts: true
+    - lint
+    - typecheck
+    - test
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week

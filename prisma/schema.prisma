@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+generator zod {
+  provider         = "zod-prisma-types"
+  output           = "../src/generated/zod"
+  relationModel    = "true"
+  useMultipleFiles = "true"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Users {
+  id                String @id
+  phone_number      String
+  phone_number_hash String @unique
+  user_name         String
+  user_name_hash    String
+  first_name_hash   String?
+  last_name_hash    String?
+
+  @@index([user_name_hash])
+  @@index([first_name_hash])
+  @@index([last_name_hash])
+  @@map("users")
+}
+
+model Cars {
+  id                  String @id
+  vehicle_number      String
+  vehicle_number_hash String @unique
+
+  @@map("cars")
+}
+
+model EntryConfirmationRequest {
+  id                       String  @id
+  id_number                String
+  confirmation_owner_phone String
+  rank                     String?
+  vehicle_number           String?
+  military_id              String?
+  escort_military_id       String?
+  escort_phone             String?
+
+  @@map("entry_confirmation_requests")
+}
+
+model CarsRequests {
+  id                         String  @id
+  plate_number             String?
+  operator_name                String?
+  operator_phone               String?
+  authorizer_name              String?
+  authorizer_phone             String?
+  counterparty_name    String?
+  counterparty_phone   String?
+  counterparty_plate_number String?
+  counterparty_policy_number  String?
+  counterparty_national_id      String?
+  counterparty_license_number String?
+
+  @@map("cars_requests")
+}

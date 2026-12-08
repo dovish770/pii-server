@@ -1,0 +1,70 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "paths": {
+      "@models/*": [
+        "src/models/*"
+      ],
+      "@constants/*": [
+        "src/common/constants/*"
+      ],
+      "@infrastructure/*": [
+        "src/common/infrastructure/*"
+      ],
+      "@types&interfaces/*": [
+        "src/common/types&interfaces/*"
+      ],
+      "@utils/*": [
+        "src/common/utils/*"
+      ],
+      "@swagger/*": [
+        "src/common/swagger/*"
+      ],
+      "@generatedClient": [
+        "src/generated/client/"
+      ],
+      "@generatedZod": [
+        "src/generated/zod/"
+      ]
+    },
+    "incremental": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictBindCallApply": true,
+    "strictFunctionTypes": true,
+    "strictPropertyInitialization": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "types": [
+      "node",
+      "jest"
+    ],
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "coverage"
+  ],
+}

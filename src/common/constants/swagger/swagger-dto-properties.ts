@@ -1,0 +1,76 @@
+import { UNFOUND_REQUEST_REASON_SWAGGER } from '@constants/modules/request-batch.constants';
+
+/**
+ * OpenAPI property descriptions for Swagger DTO classes.
+ * Used by @ApiProperty / @ApiPropertyOptional only — no inline strings in DTOs.
+ */
+export const SWAGGER_DTO_PROPERTIES = {
+  CAR: {
+    ID: 'Car unique identifier',
+    VEHICLE_NUMBER: 'Vehicle number',
+    UPSERT_BULK_SUCCEEDED: 'Number of cars successfully created or updated',
+    UPSERT_BULK_FAILED: 'Number of cars that failed to upsert',
+    UPSERT_BULK_FAILED_CARS: 'Cars that failed to upsert, with a reason per id',
+    UPSERT_BULK_FAILED_ID: 'id of the car that failed to upsert',
+    UPSERT_BULK_FAILED_ERROR: 'Error message describing why the upsert failed for this id',
+    FOUND: 'Cars located for this batch (same shape as a single car response item)',
+    UNFOUND: 'IDs that were not returned, with a reason per token',
+    GET_BY_IDS_UNFOUND_ID: 'Requested ID that was not returned in found',
+    GET_BY_IDS_UNFOUND_REASON: UNFOUND_REQUEST_REASON_SWAGGER.COMBINED,
+  },
+  USER: {
+    ID: 'User unique identifier',
+    USER_NAME: 'User name',
+    PHONE_NUMBER: 'Phone number',
+    UPSERT_BULK_SUCCEEDED: 'Number of users successfully created or updated',
+    UPSERT_BULK_FAILED: 'Number of users that failed to upsert',
+    UPSERT_BULK_FAILED_USERS: 'Users that failed to upsert, with a reason per id',
+    UPSERT_BULK_FAILED_ID: 'id of the user that failed to upsert',
+    UPSERT_BULK_FAILED_ERROR: 'Error message describing why the upsert failed for this id',
+    FOUND: 'Users located for this batch (same shape as a single user response item)',
+    UNFOUND: 'IDs that were not returned, with a reason per token',
+    GET_BY_IDS_UNFOUND_ID: 'Requested ID that was not returned in found',
+    GET_BY_IDS_UNFOUND_REASON: UNFOUND_REQUEST_REASON_SWAGGER.COMBINED,
+  },
+  CAR_REQUEST: {
+    ID: 'Car request unique identifier',
+    UPSERT_BULK_SUCCEEDED: 'Number of car requests successfully created or updated',
+    UPSERT_BULK_FAILED: 'Number of car requests that failed to upsert',
+    UPSERT_BULK_FAILED_CAR_REQUESTS: 'Car requests that failed to upsert, with a reason per id',
+    UPSERT_BULK_FAILED_ID: 'id of the car request that failed to upsert',
+    UPSERT_BULK_FAILED_ERROR: 'Error message describing why the upsert failed for this id',
+    FOUND: 'Car requests located for this batch (same shape as a single car request response item)',
+    UNFOUND: 'IDs that were not returned, with a reason per token',
+    GET_BY_IDS_UNFOUND_ID: 'Requested ID that was not returned in found',
+    GET_BY_IDS_UNFOUND_REASON: UNFOUND_REQUEST_REASON_SWAGGER.COMBINED,
+  },
+  CAR_REQUEST_DETAILS: {
+    PLATE_NUMBER: 'Plate number',
+    OPERATOR_NAME: 'Operator name',
+    OPERATOR_PHONE: 'Operator phone',
+    AUTHORIZER_NAME: 'Authorizer name',
+    AUTHORIZER_PHONE: 'Authorizer phone',
+    COUNTERPARTY_NAME: 'Counterparty name',
+    COUNTERPARTY_PHONE: 'Counterparty phone',
+    COUNTERPARTY_PLATE_NUMBER: 'Counterparty plate number',
+    COUNTERPARTY_POLICY_NUMBER: 'Counterparty policy number',
+    COUNTERPARTY_NATIONAL_ID: 'Counterparty national ID',
+    COUNTERPARTY_LICENSE_NUMBER: 'Counterparty license number',
+  },
+  ENTRY_REQUEST: {
+    ID: 'Entry confirmation request unique identifier',
+    FOUND: 'Entry confirmation requests located for this batch (same shape as a single entry request response item)',
+    UNFOUND: 'IDs that were not returned, with a reason per token',
+    GET_BY_IDS_UNFOUND_ID: 'Requested ID that was not returned in found',
+    GET_BY_IDS_UNFOUND_REASON: UNFOUND_REQUEST_REASON_SWAGGER.COMBINED,
+  },
+  ENTRY_REQUEST_DETAILS: {
+    ID_NUMBER: 'ID number',
+    CONFIRMATION_OWNER_PHONE: 'Confirmation owner phone',
+    RANK: 'Rank',
+    VEHICLE_NUMBER: 'Vehicle number',
+    MILITARY_ID: 'Military ID',
+    ESCORT_MILITARY_ID: 'Escort military ID',
+    ESCORT_PHONE: 'Escort phone',
+  },
+} as const;
